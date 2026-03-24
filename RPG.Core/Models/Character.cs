@@ -2,21 +2,32 @@
 {
     public abstract class Character
     {
-        private int health;
-        private string name;
-
-        public string Name => name;
-        public int Health
+        public string Name { get; private set; }
+        public int Health { get; protected set; }
+        public int MaxHealth { get; private set; }
+        public int Energy { get; protected set; }
+        public int MaxEnergy { get; private set; }
+        protected static Random rng = new Random();
+        protected Character(string name, int maxHealth, int maxEnergy)
         {
-            get => health;
-            protected set => health = Math.Max(0, value);
+            Name = name;
+            Health = maxHealth;
+            MaxHealth = maxHealth;
+            Energy = maxEnergy;
+            MaxEnergy = maxEnergy;
+        }
+        public abstract string BasicAttack(Character target);
+        public abstract string SpecialAttack(Character target);
+
+        public virtual void TakeDamage(int damage)
+        {
+            Health = Math.Max(0, Health - damage);
+        }
+        protected void RestoreEnergy(int amount)
+        {
+            Energy = Math.Min(MaxEnergy, Energy + amount);
         }
 
-        protected Character(string name, int health)
-        {
-            this.name = name;
-            this.health = health;
-        }
-        public abstract void PerformAction(Character target);
+        public bool IsAlive => Health > 0;
     }
 }
